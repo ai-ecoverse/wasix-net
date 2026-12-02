@@ -11,7 +11,7 @@ const input = (name) => job('ci').match(new RegExp(`\\n {6}${name}: (.+)\\n`))?.
 test('ci.yml is the only workflow and calls pipeline.yml at the devDependency version', async () => {
   assert.deepEqual(await readdir(new URL('../../.github/workflows/', import.meta.url)), ['ci.yml']);
   const version = pkg.devDependencies['@ai-ecoverse/slicc-shared-web'];
-  assert.match(version, /^2\.\d+\.\d+$/);
+  assert.match(version, /^3\.\d+\.\d+$/);
   assert.match(
     job('ci'),
     new RegExp(
