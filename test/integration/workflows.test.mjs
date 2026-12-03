@@ -58,6 +58,17 @@ test('semantic-release runs on main and publishes nothing to npm', async () => {
   assert.match(await read('Cargo.toml'), /^version = "0\.1\.0"$/m);
 });
 
+test('a pull request run never shares a concurrency group with a push to main', () => {
+  assert.ok(
+    ci.includes('\n  group: ci-${{ github.event.pull_request.number || github.ref }}\n'),
+    'concurrency group must be keyed by pull request number'
+  );
+  assert.ok(
+    ci.includes("\n  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n"),
+    'only pull request runs cancel runs in progress'
+  );
+});
+
 test('ci.yml has no comments', () => {
   for (const line of ci.split('\n')) assert.doesNotMatch(line, /^\s*#/);
 });
