@@ -12,6 +12,7 @@ keywords = ["wasi", "http", "tcp", "wasm", "proxy"]
 categories = ["network-programming", "web-programming"]
 publish = true
 exclude = [
+  "docs/",
   ".github/",
   ".githooks/",
   "test/",
