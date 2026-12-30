@@ -1,5 +1,7 @@
 # wasix-net
 
+![A letter rides a toy roller coaster whose track loops back to its own station](https://raw.githubusercontent.com/ai-ecoverse/wasix-net/main/docs/hero.webp)
+
 Loopback TCP sockets and a blocking HTTP/1.1 client for programs running in slicc's kernel.
 
 ```sh
